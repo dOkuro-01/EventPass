@@ -56,6 +56,7 @@ def lambda_handler(event, context):
             _log(
                 "MENSAJE_RECIBIDO",
                 messageId=message_id,
+                evento=body.get("evento"),
                 pedidoId=body.get("pedidoId"),
                 pruebaId=prueba_id,
                 modo="prueba",
