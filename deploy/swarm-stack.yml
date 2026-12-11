@@ -114,7 +114,7 @@ services:
     networks:
       - eventpass-net
     deploy:
-      replicas: 1
+      replicas: ${EVENTPASS_API_GATEWAY_REPLICAS:-1}
       restart_policy:
         condition: on-failure
 

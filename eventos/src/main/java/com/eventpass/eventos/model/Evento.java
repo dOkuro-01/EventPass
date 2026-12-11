@@ -1,7 +1,10 @@
 package com.eventpass.eventos.model;
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.*;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 @Entity @Table(name="eventos")
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor
 public class Evento {
@@ -14,5 +17,8 @@ public class Evento {
  @Column(name="aforo_disponible",nullable=false) private Integer aforoDisponible;
  @Column(nullable=false,length=20) private String estado;
  @Version private Long version;
+ @JsonIgnore
+ @OneToMany(mappedBy = "evento")
+ private List<ReservaAforo> reservas = new ArrayList<>();
  @PrePersist void prePersist(){if(estado==null)estado="PUBLICADO";if(aforoDisponible==null)aforoDisponible=aforoTotal;}
 }

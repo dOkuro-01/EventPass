@@ -76,3 +76,17 @@ docker service logs eventpass_api-gateway
 ```
 
 La comprobación del pipeline requiere que `http://localhost:8080/api/eventos` responda HTTP 200. En AWS, restringe el puerto 8080 en el Security Group a los clientes previstos o publica el servicio detrás de un balanceador HTTPS.
+
+## Evidenciar manager, worker y escalado
+
+La demostración completa de IE16 necesita al menos un manager y un worker en estado `Ready` y `Active`. Confirma ambos nodos con `sudo docker node ls`. Un manager único permite desplegar, pero no demuestra distribución entre nodos.
+
+Para evidenciar IE17, primero confirma que el stack está estable y que existe al menos un worker disponible. En el manager ejecuta:
+
+```bash
+sudo bash deploy/swarm-scale-demo.sh api-gateway 1
+sudo bash deploy/swarm-scale-demo.sh api-gateway 3
+sudo bash deploy/swarm-scale-demo.sh api-gateway 1
+```
+
+El script escala el servicio stateless del Gateway entre una y tres réplicas, espera a que Swarm alcance el estado deseado, muestra la distribución de tareas y verifica diez respuestas HTTP 200. También admite `eventos` como servicio sin estado. No escales MySQL: su volumen es local y está fijado al manager.

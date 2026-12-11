@@ -2,7 +2,7 @@ name: EventPass CI, AWS SAM y Docker Swarm
 
 on:
   push:
-    branches: [main]
+    branches: [main, develop, 'feature/**']
   pull_request:
     branches: [main]
 
